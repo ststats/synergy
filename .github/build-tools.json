@@ -1,0 +1,8 @@
+{
+  "source": "ststats/staruniv:scripts/build_tools",
+  "sha256": {
+    "minify_assets.mjs": "346e8a4664e93c602b177b3a50a3a2eddff4a3f01337509d797294d1d5b531bc",
+    "browser_config.py": "f482b11de0300d73173defa7b92d6a7f3c172f26cb82110fdfbdcea85735182e",
+    "build_scope.py": "e62379236b21746d4b36b729ecd0182f6e0b2525fa4b05eea16e0d489f9f0ac6"
+  }
+}

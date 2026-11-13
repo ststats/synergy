@@ -1,0 +1,1363 @@
+/* 색·둥글기·자주 쓰는 크기 토큰. 스타유니브 style/01-tokens.css와 같은 색·글꼴을 쓴다 */
+:root {
+    /* 끝이 둥근 아래 꺾쇠. 글자색으로 칠하는 마스크 */
+    --icon-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --c-bg: #f2f5fa;
+    --c-surface: #fff;
+    /* 카드 위에 한 단 올린 면(단추·칩·순위 카드) */
+    --c-surface-sub: #e7edf6;
+    --c-hover: #eef3fa;
+    --c-line: #dbe3ee;
+    --c-text-strong: #10192b;
+    --c-text: #2d384b;
+    /* 흰 바탕·페이지 바탕에서 4.5:1 이상 */
+    --c-text-meta: #556176;
+    --c-text-faint: #bfcbdb;
+    --c-accent: #1f6dfb;
+    --c-accent-text: #0b55e0;
+    --c-button: #10192b;
+    --c-on-button: #fff;
+    --c-team-default: #5f6b7f;
+    /* 상위 1·5·10%·수장/전력외 줄의 바탕과 글자 */
+    --c-tier1-bg: #e3edff;
+    --c-tier5: #1c9e6e;
+    --c-tier5-bg: #e2f5ec;
+    --c-tier5-text: #0c7346;
+    --c-tier10: #d9a71b;
+    --c-tier10-bg: #fcf1d2;
+    --c-tier10-text: #7d5f0c;
+    --c-red: #e5484d;
+    --c-red-bg: #fde6e7;
+    --c-red-text: #c4262e;
+    --c-female-text: #c2416a;
+    --c-live: #d92d2d; /* 스타유니브 --color-live와 같은 값 */
+    /* 카드 위에 뜨는 목록에만 쓴다 */
+    --shadow-pop: 0 12px 32px rgba(16, 25, 43, 0.16);
+    /* 둥글기: 큰 판 > 안쪽 카드·목록 > 로고 칸 > 줄 */
+    --radius-panel: 22px;
+    --radius-card: 16px;
+    --radius-icon: 12px;
+    --radius-row: 9px;
+    --radius-small: 5px;
+    --radius-pill: 99px;
+    /* 스타유니브 본문 폭(1280px - 양옆 40px)과 맞춘다 */
+    --page-max: 1200px;
+    --control-h: 40px;
+    --head-gap: 10px;
+    /* 줄 안 작은 사진과 꺾쇠 크기 */
+    --avatar: 20px;
+    --chev: 12px;
+}
+html[data-theme='dark'] {
+    color-scheme: dark;
+    --c-bg: #0f131b;
+    --c-surface: #1a212d;
+    --c-surface-sub: #263041;
+    --c-hover: #212a38;
+    --c-line: #2a3445;
+    --c-text-strong: #eff3f9;
+    --c-text: #cdd6e3;
+    --c-text-meta: #a3afc1;
+    --c-text-faint: #44516a;
+    --c-accent-text: #7aaeff;
+    --c-button: #fff;
+    --c-on-button: #111827;
+    --c-tier1-bg: #1b3157;
+    --c-tier5-bg: #17382c;
+    --c-tier5-text: #7fd6a0;
+    --c-tier10-bg: #3a3119;
+    --c-tier10-text: #ffd277;
+    --c-red-bg: #43242b;
+    --c-red-text: #ff8a8f;
+    --c-female-text: #ff9dbd;
+    --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+html {
+    scrollbar-gutter: stable;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    background: var(--c-bg);
+    margin: 0;
+    padding: 24px clamp(12px, 2.6vw, 36px) 48px;
+    color: var(--c-text);
+    font-variant-numeric: tabular-nums;
+}
+/* 상단바: 넘치면 app.js가 .is-stacked를 붙여 여러 줄로 나눈다 */
+.top-bar {
+    max-width: var(--page-max);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px 12px;
+}
+.top-actions {
+    flex-shrink: 0;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.top-brand {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--head-gap);
+    margin-right: 8px;
+}
+.top-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-icon);
+    object-fit: contain;
+}
+.top-brand-text {
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.top-brand-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+    letter-spacing: -0.01em;
+}
+.top-brand-sub {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--c-text-meta);
+}
+/* 돌아가기·이미지 저장·다시 시도 단추 */
+.top-pill,
+.top-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--control-h);
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--c-surface);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-text-strong);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.top-round {
+    width: var(--control-h);
+    padding: 0;
+}
+html[data-theme='dark'] .icon-moon,
+html:not([data-theme='dark']) .icon-sun {
+    display: none;
+}
+.png-btn,
+.load-retry {
+    background: var(--c-button);
+    color: var(--c-on-button);
+}
+/* 날짜·지표와 선수 검색, 집계 안내 */
+.top-controls {
+    flex: 1 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 12px;
+    min-width: 0;
+}
+.top-pickers {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.month-select-group,
+.player-search {
+    height: var(--control-h);
+    background: var(--c-surface);
+    border: 0;
+    border-radius: var(--radius-pill);
+}
+/* 폭은 app.js fitTopBar가 --search-w로 준다. 자리가 모자라면 줄지만 결과 목록은 --search-w 폭을 지킨다 */
+.player-search-box {
+    --search-w: 200px;
+    position: relative;
+    flex-shrink: 0;
+    width: var(--search-w);
+}
+.player-search {
+    width: 100%;
+    padding: 0 12px 0 38px;
+    text-overflow: ellipsis;
+    color: var(--c-text-strong);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+}
+/* 브라우저의 지우기(×) 단추는 모양이 제각각이라 숨긴다 */
+.player-search::-webkit-search-cancel-button {
+    appearance: none;
+}
+.player-search::placeholder {
+    color: var(--c-text-meta);
+    opacity: 1;
+}
+.player-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    color: var(--c-text-meta);
+    pointer-events: none;
+}
+.player-search-results {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    right: 0;
+    width: var(--search-w);
+    max-height: min(320px, 60vh);
+    overflow-y: auto;
+    border-radius: var(--radius-card);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-pop);
+    padding: 6px;
+}
+.player-search-result {
+    display: grid;
+    grid-template-columns: var(--avatar) minmax(0, 1fr) minmax(0, 35%);
+    align-items: center;
+    gap: 5px;
+    padding: 9px 8px;
+    color: var(--c-text-strong);
+    text-decoration: none;
+    border-radius: var(--radius-row);
+}
+.player-search-result:hover,
+.player-search-result:focus-visible {
+    background: var(--c-hover);
+}
+/* 프로필 사진: 못 불러오면 뒤에 깔린 이름 첫 글자가 보인다 */
+.avatar {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: var(--avatar);
+    height: var(--avatar);
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--c-surface-sub);
+    color: var(--c-text-meta);
+    font-size: 10px;
+    font-weight: 700;
+}
+.avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.player-search-name,
+.player-search-team {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.player-search-name {
+    font-size: 12px;
+    font-weight: 700;
+}
+.player-search-team {
+    font-size: 12px;
+    color: var(--c-text-meta);
+    text-align: right;
+}
+.player-search-empty {
+    padding: 12px;
+    font-size: 12px;
+    color: var(--c-text-meta);
+}
+.month-select-group {
+    --pick-gap: 6px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+/* 칸과 목록 항목의 안쪽 여백(12px)이 같아 글자가 같은 세로줄에 선다 */
+.picker-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 16px;
+}
+.picker-cell.date-cell {
+    flex: 1;
+}
+/* 가장 긴 항목(누적시청자)이 칸 폭 안에 들어 목록이 칸보다 넓어지지 않는다 */
+#metric-btn {
+    min-width: calc(4.5em + 32px);
+}
+/* 날짜·지표 목록. 검색 결과 목록과 같은 모양 */
+.pick-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    width: max-content;
+    padding: 6px;
+    border-radius: var(--radius-card);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-pop);
+}
+.pick-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-text-strong);
+    text-align: left;
+    cursor: pointer;
+    border-radius: var(--radius-row);
+}
+.pick-menu-item:hover,
+.pick-menu-item:focus-visible {
+    background: var(--c-hover);
+}
+.pick-menu-item[aria-current='true'] {
+    color: var(--c-accent-text);
+    font-weight: 700;
+}
+.pick-menu-note {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--c-text-meta);
+}
+.pick-menu-sep {
+    height: 1px;
+    margin: 4px 0;
+    background: var(--c-line);
+}
+/* 날짜 달력: 데이터가 있는 날만 버튼 */
+.cal {
+    padding: 4px 8px 6px;
+}
+.cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+.cal-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+}
+.cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--c-text-meta);
+    cursor: pointer;
+}
+.cal-nav::before {
+    content: '';
+    width: var(--chev);
+    height: var(--chev);
+    background: currentColor;
+    mask: var(--icon-chev) center / contain no-repeat;
+    transform: rotate(90deg);
+}
+.cal-nav[data-step='1']::before {
+    transform: rotate(-90deg);
+}
+.cal-nav:disabled {
+    color: var(--c-text-faint);
+    cursor: default;
+}
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 30px);
+    gap: 2px;
+}
+.cal-weekday {
+    padding: 2px 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--c-text-meta);
+    text-align: center;
+}
+.cal-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--c-text-faint);
+}
+button.cal-day {
+    color: var(--c-text-strong);
+    cursor: pointer;
+}
+.cal-nav:not(:disabled):hover,
+button.cal-day:hover,
+.cal-nav:focus-visible,
+button.cal-day:focus-visible {
+    background: var(--c-hover);
+}
+/* 키보드 초점 표시 */
+.player-search:focus-visible,
+.player-search-result:focus-visible,
+.pick-menu-item:focus-visible,
+.cal-nav:focus-visible,
+button.cal-day:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: -2px;
+}
+button.cal-day[aria-current='true'] {
+    background: var(--c-accent);
+    color: #fff;
+    font-weight: 700;
+}
+.top-picker-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--c-line);
+}
+.top-pick-btn {
+    flex: 1;
+    align-self: stretch;
+    margin: 0 -16px; /* 칸의 안쪽 여백까지 눌린다 */
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+    cursor: pointer;
+    padding: 0 16px;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    gap: var(--pick-gap);
+    line-height: 1.2;
+}
+/* 화면 읽기 프로그램 전용(페이지 제목) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.nav-chevron {
+    width: var(--chev);
+    height: var(--chev);
+    flex-shrink: 0;
+    background: var(--c-text-meta);
+    mask: var(--icon-chev) center / contain no-repeat;
+}
+
+.top-meta {
+    white-space: nowrap;
+    padding-left: 4px;
+    font-size: 12px;
+    color: var(--c-text-meta);
+}
+.source-link {
+    color: var(--c-accent-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* 불러오는 중·실패 안내 */
+.load-msg {
+    padding: 40px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--c-text-meta);
+}
+.load-msg.is-error,
+.load-notice {
+    color: var(--c-red-text);
+}
+.load-retry {
+    margin-top: 12px;
+}
+.load-notice {
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+.load-notice .load-retry {
+    margin-top: 8px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: start;
+    gap: 16px;
+    max-width: var(--page-max);
+    margin: 0 auto;
+}
+.grid.single-team {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+}
+.team-card.team-empty {
+    padding: 24px;
+    text-align: center;
+    color: var(--c-text-meta);
+    font-size: 13px;
+}
+.team-card {
+    background: var(--c-surface);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+}
+/* 긴 대학 이름은 줄을 바꾸지 않고 말줄임해 순위 배지를 오른쪽에 둔다 */
+.team-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    gap: 8px;
+    background: var(--c-team-default);
+    color: #fff;
+}
+/* 흰 글씨가 안 보이는 밝은 대학 색 */
+.team-header.is-light {
+    color: #14264a;
+}
+.team-header-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--head-gap);
+    min-width: 0;
+}
+.team-title {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+/* 대학 색과 로고 색이 겹쳐도 보이게 흰 칸에 담는다 */
+.team-logo {
+    width: 44px;
+    height: 44px;
+    padding: 4px;
+    border-radius: var(--radius-icon);
+    background: #fff;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.team-logo-initial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: inset 0 0 0 2px #fff;
+}
+.team-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+    text-decoration: none;
+}
+.team-count {
+    font-size: 12px;
+    color: inherit;
+    font-weight: 400;
+    white-space: nowrap;
+}
+.rank-change {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: #fff;
+    color: #556176;
+}
+.rank-badge-slot {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+/* 배지는 두 모드 모두 흰 바탕이라 글자색도 같다 */
+.rank-change.up {
+    color: #0c7346;
+}
+.rank-change.down {
+    color: #c4262e;
+}
+.rank-change.new {
+    color: #0b55e0;
+}
+
+/* minmax(0, …): 긴 닉네임이 칸을 밀어 여자 칸이 카드 밖으로 나가지 않게 */
+.member-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px;
+}
+.member-col-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--c-text-meta);
+    padding: 6px 10px 6px 14px;
+}
+.member-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px 7px 14px;
+    min-height: 28px;
+    position: relative;
+    margin-top: 2px;
+    border-radius: var(--radius-row);
+}
+/* 상위 1·5·10%·수장/전력외 표시. 범례(.legend .sw)는 같은 색의 진한 점 */
+.member-row.tier1 {
+    background: var(--c-tier1-bg);
+}
+.member-row.tier5 {
+    background: var(--c-tier5-bg);
+}
+.member-row.tier10 {
+    background: var(--c-tier10-bg);
+}
+.member-row.excluded {
+    background: var(--c-red-bg);
+}
+.member-name {
+    font-size: 13px;
+    color: var(--c-text);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.member-name-link {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: inherit;
+    text-decoration: none;
+}
+.member-row.tier1 .member-name,
+.member-row.tier5 .member-name,
+.member-row.tier10 .member-name,
+.member-row.excluded .member-name {
+    color: var(--c-text-strong);
+}
+.bday-mark {
+    font-size: 10px;
+    opacity: 0.75;
+    flex-shrink: 0;
+}
+.live-dot {
+    display: none;
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--c-live);
+    animation: live-dot-pulse 1.4s infinite;
+    --live-dot-spread: 3px;
+}
+.live-dot.is-live {
+    display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+    .live-dot {
+        animation: none;
+    }
+}
+@keyframes live-dot-pulse {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-live) 55%, transparent);
+    }
+    70% {
+        box-shadow: 0 0 0 var(--live-dot-spread) transparent;
+    }
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+.member-value {
+    font-size: 13px;
+    color: var(--c-text-meta);
+    font-weight: 600;
+    text-align: right;
+    flex-shrink: 0;
+    padding-left: 8px;
+}
+.member-row.tier1 .member-value {
+    color: var(--c-accent-text);
+}
+.member-row.tier5 .member-value {
+    color: var(--c-tier5-text);
+}
+.member-row.tier10 .member-value {
+    color: var(--c-tier10-text);
+}
+.member-row.excluded .member-value {
+    color: var(--c-red-text);
+}
+.member-row.empty .member-name,
+.member-row.empty .member-value {
+    color: var(--c-text-faint);
+}
+
+.team-footer {
+    display: flex;
+    gap: 6px;
+    margin: 0 16px;
+    padding: 14px 0 16px;
+    border-top: 1px solid var(--c-line);
+}
+.stat-card {
+    display: grid;
+    flex: 1;
+    gap: 3px;
+    text-align: center;
+    min-width: 0;
+}
+.stat-label {
+    font-size: 12px;
+    color: var(--c-text-meta);
+}
+.stat-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+}
+/* 프로필은 세 칸씩 두 줄 */
+.profile-wrap .team-footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 6px;
+}
+.stat-card.female-avg .stat-value {
+    color: var(--c-female-text);
+}
+.stat-card.total-avg .stat-value {
+    color: var(--c-accent-text);
+}
+
+.profile-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+}
+.profile-photo-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    flex-shrink: 0;
+}
+#profile-live-embed {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--c-line);
+}
+.profile-live-row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+/* 바탕색: 화면을 못 불러와 숨겨도 어두운 자리가 남는다 */
+.profile-live-thumb-link {
+    display: block;
+    position: relative;
+    width: 176px;
+    flex-shrink: 0;
+    border-radius: var(--radius-icon);
+    overflow: hidden;
+    background: #0f131b;
+}
+.profile-live-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+.profile-live-badge {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: var(--c-live);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: var(--radius-small);
+    letter-spacing: 0;
+}
+
+.profile-live-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    min-width: 0;
+    flex: 1;
+    padding: 2px 0 2px 8px;
+}
+.profile-live-title {
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    padding-right: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+    line-height: 1.3;
+}
+.profile-live-viewer,
+.profile-live-elapsed {
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    padding-right: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--c-text-meta);
+    line-height: 1.3;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--c-line);
+}
+.profile-row:last-child {
+    border-bottom: 0;
+}
+.profile-row-label {
+    color: var(--c-text-meta);
+    font-weight: 400;
+}
+.profile-row-value {
+    font-weight: 600;
+    color: var(--c-text-strong);
+}
+.profile-station-icon {
+    width: var(--avatar);
+    height: var(--avatar);
+    border-radius: var(--radius-small);
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.legend {
+    max-width: var(--page-max);
+    margin: 16px auto 0;
+    font-size: 12px;
+    color: var(--c-text-meta);
+    text-align: center;
+}
+.legend > span {
+    margin: 0 6px;
+    display: inline-block;
+}
+.legend .bday-icon {
+    margin-right: 4px;
+}
+.legend .sw {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    vertical-align: 1px;
+}
+.legend .sw.tier1 {
+    background: var(--c-accent);
+}
+.legend .sw.tier5 {
+    background: var(--c-tier5);
+}
+.legend .sw.tier10 {
+    background: var(--c-tier10);
+}
+.legend .sw.excluded {
+    background: var(--c-red);
+}
+
+.fa-bar {
+    max-width: var(--page-max);
+    margin: 16px auto 0;
+    background: var(--c-surface);
+    border-radius: var(--radius-panel);
+    padding: 14px 20px;
+}
+.fa-bar-title {
+    display: flex;
+    align-items: center;
+    gap: var(--head-gap);
+    width: 100%;
+    min-height: 32px;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+.fa-bar-label {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+}
+.fa-bar .team-count {
+    color: var(--c-text-meta);
+}
+.fa-bar-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-text-meta);
+}
+.fa-bar-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-top: 12px;
+}
+.fa-bar-list.collapsed {
+    display: none;
+}
+.fa-bar-item a,
+.fa-bar-item span.fa-bar-static {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+    background: var(--c-surface-sub);
+    border-radius: var(--radius-pill);
+    padding: 4px 12px 4px 4px;
+}
+.fa-bar-item .live-dot {
+    position: static;
+    flex-shrink: 0;
+    transform: none;
+}
+.fa-bar-item .live-dot.is-live {
+    display: inline-block;
+}
+
+/* 전체 페이지 맨 위 순위 패널 */
+/* --podium-*는 펼친 목록도 써서 단·번호·값 끝을 카드에 맞춘다 */
+.rank-summary {
+    --podium-gap: 10px;
+    --podium-pad: 16px;
+    --rank-no: 22px;
+    max-width: var(--page-max);
+    margin: 0 auto 16px;
+    padding: 20px;
+    background: var(--c-surface);
+    border-radius: var(--radius-panel);
+}
+.rank-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.rank-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+}
+/* 합계·평균·개인 묶음 단추 */
+.rank-tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    background: var(--c-surface-sub);
+    border-radius: var(--radius-pill);
+}
+.rank-tab {
+    min-width: 56px;
+    border: none;
+    background: none;
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-text-meta);
+    cursor: pointer;
+}
+.rank-tab.active {
+    background: var(--c-button);
+    color: var(--c-on-button);
+    font-weight: 700;
+}
+/* 카드와 목록이 같은 세 칸. 좁으면(999px 이하) 두 칸을 거치지 않고 한 칸 */
+.rank-podium,
+.rank-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--podium-gap);
+}
+.rank-podium {
+    row-gap: var(--podium-gap);
+}
+/* 1·2·3위는 금·은·동 면. 두 모드 모두 같은 색이라 글자도 늘 어둡다 */
+.podium-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px var(--podium-pad);
+    border-radius: var(--radius-card);
+    color: #10192b;
+}
+.podium-card.gold {
+    background: #ffd467;
+}
+.podium-card.silver {
+    background: #ced7e3;
+}
+.podium-card.bronze {
+    background: #ebb892;
+}
+.podium-no {
+    width: var(--rank-no);
+    flex-shrink: 0;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+}
+.podium-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+.podium-name {
+    min-width: 0;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 700;
+    color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.podium-name a {
+    color: inherit;
+    text-decoration: none;
+}
+.podium-logo {
+    width: 42px;
+    height: 42px;
+    padding: 4px;
+    border-radius: var(--radius-icon);
+    background: #fff;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.podium-value {
+    flex-shrink: 0;
+    font-size: clamp(18px, 12px + 1.6vw, 20px);
+    font-weight: 700;
+    color: inherit;
+}
+.podium-unit {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: inherit;
+}
+/* 줄 높이를 고정해 글자·사진 유무와 상관없이 카드 높이가 같다 */
+.podium-sub {
+    font-size: 12px;
+    line-height: 16px;
+    color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.rank-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+}
+.rank-summary:not(.is-open) .rank-list {
+    display: none;
+}
+/* 더 보기 / 접기 */
+.rank-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    margin-top: 12px;
+    border: none;
+    background: none;
+    padding: 4px 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-text-meta);
+    cursor: pointer;
+}
+/* 펼치기 꺾쇠: 펼치면(aria-expanded) 뒤집힌다 */
+.chev::after {
+    content: '';
+    width: var(--chev);
+    height: var(--chev);
+    background: currentColor;
+    mask: var(--icon-chev) center / contain no-repeat;
+}
+.chev[aria-expanded='true']::after,
+[aria-expanded='true'] .chev::after {
+    transform: rotate(180deg);
+}
+/* 번호와 값 끝을 위 카드의 번호·값 끝에 맞춘다 */
+.rank-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px var(--podium-pad);
+    border-bottom: 1px solid var(--c-line);
+}
+.rank-no {
+    width: var(--rank-no);
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--c-text-meta);
+}
+.rank-name {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-text);
+    white-space: nowrap;
+    overflow: hidden;
+}
+.rank-name a {
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.rank-logo {
+    width: 22px;
+    height: 22px;
+    padding: 1px;
+    border-radius: var(--radius-small);
+    background: #fff;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.rank-logo:is(.team-logo-initial, .avatar) {
+    box-shadow: none;
+    font-size: 10px;
+}
+.podium-logo:is(.team-logo-initial, .avatar) {
+    font-size: 15px;
+}
+/* 개인 순위는 로고 자리에 프로필 사진 */
+.rank-logo.avatar,
+.podium-logo.avatar {
+    padding: 0;
+    background: var(--c-surface-sub);
+    border-radius: 50%;
+}
+.rank-sub {
+    font-size: 12px;
+    color: var(--c-text-meta);
+    font-weight: 400;
+    flex-shrink: 0;
+}
+.rank-value {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+}
+
+/* 이미지 저장: 화면 밖 고정 폭 판(.png-sheet)을 찍어 기기와 상관없이 같은 이미지를 만든다 */
+.png-btn:disabled {
+    opacity: 0.5;
+    cursor: progress;
+}
+.png-sheet {
+    position: absolute;
+    left: -10000px;
+    top: 0;
+    width: 760px;
+    padding: 20px;
+    background: var(--c-bg);
+}
+.png-sheet.single {
+    width: 520px;
+}
+.png-sheet .grid {
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+}
+.png-sheet.single .grid {
+    grid-template-columns: 1fr;
+}
+/* 캔버스는 tabular-nums를 못 그려 숫자를 한 자씩 고정폭 칸(--digit-w, app.js가 잰다)에 넣는다 */
+.png-digit {
+    display: inline-block;
+    width: var(--digit-w, 0.6em);
+    text-align: center;
+}
+.png-head {
+    background: var(--c-surface);
+    border-radius: var(--radius-panel);
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.png-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--c-text-strong);
+}
+.png-meta {
+    font-size: 12px;
+    color: var(--c-text-meta);
+}
+.png-sheet .legend {
+    max-width: none;
+}
+
+/* 첫 줄 높이는 한 줄일 때와 같게 */
+.top-bar.is-stacked {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--control-h) auto;
+    grid-template-areas: 'brand actions' 'controls controls';
+}
+.top-bar.is-stacked .top-brand {
+    grid-area: brand;
+}
+.top-bar.is-stacked .top-actions {
+    grid-area: actions;
+}
+.top-bar.is-stacked .top-controls {
+    grid-area: controls;
+    flex-wrap: wrap;
+}
+.top-bar.is-stacked .player-search-box {
+    flex: 0 1 var(--search-w);
+    min-width: 0;
+}
+.top-bar.is-stacked .top-meta {
+    white-space: normal;
+    word-break: keep-all;
+}
+/* 팀 화면은 단추가 셋이라 폰에서 사이트 이름을 덮는다. 돌아가기는 화살표만 남긴다 */
+@media (max-width: 429.98px) {
+    .back-link.is-team > span {
+        display: none;
+    }
+}
+@media (max-width: 359.98px) {
+    .top-actions .top-pill {
+        padding: 0 10px;
+    }
+}
+/* 좁은 화면에서 순위 패널은 한 열 */
+@media (max-width: 999px) {
+    .rank-podium,
+    .rank-list {
+        grid-template-columns: 1fr;
+    }
+}
+/* 폰은 스타유니브처럼 제목만 한 단 줄인다(본문·작은 글씨는 그대로) */
+@media (max-width: 767.98px) {
+    .rank-title,
+    .fa-bar-label,
+    .team-name,
+    .podium-no {
+        font-size: 15px;
+    }
+}
